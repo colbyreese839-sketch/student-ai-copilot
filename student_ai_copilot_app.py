@@ -608,7 +608,7 @@ elif page=='My Profile':
   if st.form_submit_button('Save profile'):
    p.update(updates)
    st.success('Saved')
-   elif page=='Student-Athlete':
+elif page=='Student-Athlete':
  heading('Student-athlete workspace','Balance training, travel and academic preparation')
 
  with st.form('athletic_event'):
