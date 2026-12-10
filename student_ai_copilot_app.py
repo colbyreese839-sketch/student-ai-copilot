@@ -407,7 +407,7 @@ elif page in ('Courses','Study Studio'):
 
  else:
   st.info('Create a course first.')
-  elif page=='Grades & GPA':
+elif page=='Grades & GPA':
  heading('Academic performance','Weighted grades and estimated GPA')
 
  with st.form('grade'):
