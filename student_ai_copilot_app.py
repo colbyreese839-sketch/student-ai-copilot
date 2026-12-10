@@ -166,11 +166,13 @@ def fetch_feed(url):
 
  allowed=(
   host=='calendar.google.com'
+  or host=='learn.linfield.edu'
   or host in ('outlook.office365.com','outlook.office.com','outlook.live.com')
   or host.endswith('.blackboard.com')
   or host.endswith('.blackboardcdn.com')
   or host.endswith('.teamworks.com')
  )
+
 
  if u.scheme!='https' or not allowed or u.username or u.password or u.port not in (None,443):
   raise ValueError('Unsupported provider host. Use an official HTTPS subscription link or import an ICS file.')
