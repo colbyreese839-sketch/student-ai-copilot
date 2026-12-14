@@ -244,7 +244,7 @@ def extract(f):
  if ext=='docx':
   return '\n'.join(x.text for x in Document(b).paragraphs)
  return b.getvalue().decode('utf8','replace')
- if page=='Dashboard':
+if page=='Dashboard':
  heading('Your academic command center','Plan • Learn • Reflect • Adapt')
  st.header('Welcome, '+(p['name'] or 'Student'))
  a,b,c,e=st.columns(4)
