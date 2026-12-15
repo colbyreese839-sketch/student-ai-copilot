@@ -12,19 +12,29 @@ from pypdf import PdfReader
 from pptx import Presentation
 from docx import Document
 
-st.set_page_config(page_title='Academic Co-Pilot V9',page_icon='🎓',layout='wide')
+st.set_page_config(page_title='Academic Co-Pilot V9.1',page_icon='🎓',layout='wide')
 st.markdown('''<style>
-[data-testid="stAppViewContainer"]{background:#f5f7f4;color:#18392e}
-[data-testid="stHeader"]{background:#f5f7f4}
-[data-testid="stSidebar"]{background:#e8efe9;border-right:1px solid #d2dfd5}
-[data-testid="stSidebar"] *{color:#18392e}
-[data-testid="stMetric"]{background:white;border:1px solid #dce5dd;border-radius:16px;padding:18px;box-shadow:0 3px 12px #163b2010}
-.hero{background:linear-gradient(120deg,#103c30,#25634d);color:white;padding:32px;border-radius:20px;margin-bottom:20px;border-bottom:4px solid #d6b66c}
-.hero h1{color:white;margin:0 0 8px;font-size:2.2rem;letter-spacing:-.04em}
-.hero p{color:#e1eee5;margin:0}.eyebrow{font-size:.75rem;letter-spacing:.18em;color:#e5c985;font-weight:700;margin-bottom:12px}
-.stButton button,.stDownloadButton button{border-radius:10px;font-weight:600}.stButton button[kind="primary"]{background:#205b44;color:white;border:0}
-[data-testid="stMetricValue"]{font-weight:700;color:#205b44}
-.block-container{max-width:1320px;padding-top:2.5rem} .feature{background:white;border:1px solid #dce5dd;border-radius:14px;padding:20px;min-height:145px}.feature h3{margin:0;color:#205b44;font-size:1.15rem}.feature p{color:#435b50;font-size:.95rem}
+:root{--ink:#172e28;--green:#145b47;--muted:#60746b;--paper:#f6f7f2}
+[data-testid="stAppViewContainer"],[data-testid="stHeader"]{background:#f6f7f2;color:#172e28}
+[data-testid="stSidebar"]{background:#123b30;border-right:0}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,[data-testid="stSidebar"] label{color:#e4eee8}
+[data-testid="stSidebar"] button{background:transparent;color:#e4eee8;border:0;text-align:left;justify-content:flex-start;border-radius:9px;min-height:34px}
+[data-testid="stSidebar"] button p{color:inherit!important}
+[data-testid="stSidebar"] button:hover{background:#285b49;color:white}
+[data-testid="stSidebar"] button[kind="primary"]{background:#d8e9d8;color:#123b30}
+[data-testid="stSidebar"] [data-testid="stExpander"]{border-color:#527264}
+.block-container{max-width:1450px;padding:2rem 3rem 3rem}
+.hero{padding:10px 0 24px;border-bottom:1px solid #dce4dc;margin-bottom:20px}
+.hero h1{font-size:2.4rem;letter-spacing:-.055em;color:#172e28;margin:0 0 5px}.hero p{color:#60746b}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#47725f;margin-bottom:9px}
+[data-testid="stMetric"]{background:white;border:1px solid #e0e6df;border-radius:18px;padding:19px;box-shadow:0 4px 14px #18392e08}
+[data-testid="stMetricValue"]{color:#145b47;font-weight:750;letter-spacing:-.04em}
+[data-testid="stVerticalBlockBorderWrapper"]{background:white;border-radius:18px;border-color:#e0e6df}
+.stButton button,.stDownloadButton button{border-radius:10px;font-weight:650}.stButton button[kind="primary"]{background:#145b47;color:white;border:0}
+.brand{color:#fff;font-size:1.35rem;font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:8px 0 5px}.brand-sub{color:#a8c9b9;font-size:.73rem;letter-spacing:.13em;margin-bottom:18px}
+.navlabel{color:#a8c9b9;font-size:.67rem;font-weight:800;letter-spacing:.15em;margin:15px 0 3px}
+.landing{background:#123b30;color:white;padding:45px;border-radius:26px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin-bottom:18px}.landing h1{color:white;font-size:clamp(2rem,4vw,4rem);line-height:1.05;letter-spacing:-.06em;margin:12px 0}.landing p{color:#d7e8df;font-size:1.05rem}.landing .eyebrow{color:#e5c985}.mock{background:#f8faf6;color:#172e28;border-radius:18px;padding:22px;box-shadow:0 20px 50px #0003}.mock b{color:#145b47}.mockline{padding:12px;margin:8px 0;background:white;border-radius:8px;border-left:4px solid #5b967a;font-size:.85rem}.feature{background:white;border:1px solid #e0e6df;border-radius:18px;padding:22px;min-height:160px}.feature h3{color:#145b47;margin:0}.feature p{color:#60746b}.event{border-radius:9px;padding:9px;margin:6px 0;min-height:58px;font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}.event small{display:block;font-weight:700;opacity:.8}.dayhead{padding:10px 5px;border-bottom:2px solid #d9e3da;text-align:center;font-size:.85rem;font-weight:700}.dayhead.today{background:#145b47;color:white;border-radius:10px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.75rem;margin:10px 0 20px}.legend span{padding:5px 9px;border-radius:6px;color:#172e28}
+@media(max-width:800px){.landing{grid-template-columns:1fr;padding:24px}.block-container{padding:1rem}.hero h1{font-size:1.8rem}}
 </style>''',unsafe_allow_html=True)
 TZ=ZoneInfo('America/Los_Angeles'); today=dt.datetime.now(TZ).date()
 CATS=['Class','Assignment','Exam','Study','Athletics','Wellness','Personal']
@@ -73,18 +83,25 @@ def demo():
 if 'personal6' not in st.session_state: st.session_state.personal6=fresh()
 if 'demo6' not in st.session_state: st.session_state.demo6=False
 if 'feeds6' not in st.session_state: st.session_state.feeds6={}
+if 'nav9' not in st.session_state: st.session_state.nav9='Welcome'
+def navigate(destination): st.session_state.nav9=destination
+def toggle_demo():
+ st.session_state.demo6=not st.session_state.demo6
+ if st.session_state.demo6: st.session_state.example6=demo()
+ st.session_state.nav9='Dashboard'
 with st.sidebar:
- st.title('🎓 Academic Co-Pilot'); st.caption('V9 • Final Edition')
- if st.button('Exit Demo Mode' if st.session_state.demo6 else 'Enter Student-Athlete Demo'):
-  st.session_state.demo6=not st.session_state.demo6
-  if st.session_state.demo6: st.session_state.example6=demo()
-  st.session_state.nav9='Dashboard'
-  st.rerun()
- if st.session_state.demo6: st.info('Fictional data • personal workspace preserved')
- page=st.radio('Workspace',['Welcome','Dashboard','Calendar','Courses','Study Studio','Grades & GPA','AI Advisor','Wellness','Focus Mode','Cognitive Growth','Weekly Report','My Profile','Student-Athlete','Notifications','Connections & Data'],key='nav9')
- key=st.text_input('Optional OpenAI API key',type='password') or os.getenv('OPENAI_API_KEY','')
- consent=st.checkbox('Allow selected content to be sent to OpenAI')
- st.caption('Session storage only. Export a backup before leaving. No verified FERPA compliance.')
+ st.markdown('<div class="brand">◈ Academic<br>Co-Pilot</div><div class="brand-sub">STUDENT WORKSPACE / 9.1</div>',unsafe_allow_html=True)
+ st.button('Exit demo' if st.session_state.demo6 else '▶ Try student-athlete demo',on_click=toggle_demo,use_container_width=True)
+ if st.session_state.demo6: st.caption('DEMO • Fictional student data')
+ groups={'OVERVIEW':[('⌂','Welcome'),('▦','Dashboard'),('▣','Calendar'),('◉','Notifications')],'LEARNING':[('▤','Courses'),('✦','Study Studio'),('◈','AI Advisor'),('↗','Grades & GPA'),('◷','Focus Mode')],'STUDENT LIFE':[('♡','Wellness'),('⚽','Student-Athlete'),('◇','Cognitive Growth'),('▥','Weekly Report')],'SETTINGS':[('◎','My Profile'),('⚙','Connections & Data')]}
+ for group,items in groups.items():
+  st.markdown(f'<div class="navlabel">{group}</div>',unsafe_allow_html=True)
+  for icon,label in items: st.button(icon+'  '+label,key='navbtn_'+label,type='primary' if st.session_state.nav9==label else 'secondary',on_click=navigate,args=(label,),use_container_width=True)
+ page=st.session_state.nav9
+ with st.expander('AI & privacy settings'):
+  key=st.text_input('Optional OpenAI API key',type='password') or os.getenv('OPENAI_API_KEY','')
+  consent=st.checkbox('Allow selected content to be sent to OpenAI')
+  st.caption('Session storage only. Export a backup before leaving. No verified FERPA compliance.')
 d=st.session_state.example6 if st.session_state.demo6 else st.session_state.personal6
 p=d['profile']; scope='demo' if st.session_state.demo6 else 'personal'
 def ai(prompt):
@@ -114,7 +131,7 @@ def show_tasks(items,prefix):
  for t in items:
   a,b=st.columns([5,1]); a.write(f"{'✓ ' if t['done'] else ''}{t['date']} {clock12(t['time'])} • {t['title']} ({t['source']})")
   if b.button('Undo' if t['done'] else 'Done',key=prefix+t['id']): t['done']=not t['done']; t['completed_date']=str(today) if t['done'] else None; st.rerun()
-def heading(title,sub): st.markdown(f'<div class="hero"><h1>{title}</h1>{sub}</div>',unsafe_allow_html=True)
+def heading(title,sub): st.markdown(f'<div class="hero"><div class="eyebrow">YOUR WORKSPACE / ACADEMIC CO-PILOT</div><h1>{title}</h1><p>{sub}</p></div>',unsafe_allow_html=True)
 # Calendar feeds: deliberately restricted to public provider hosts, no redirects.
 def fetch_feed(url):
  url=re.sub(r'^webcal://','https://',url.strip(),flags=re.I); u=urlsplit(url); host=(u.hostname or '').lower()
@@ -166,7 +183,7 @@ def enter_workspace(use_demo=False):
  st.session_state.nav9='Dashboard'
 
 if page=='Welcome':
- st.markdown('<div class="hero"><div class="eyebrow">ACADEMIC CO-PILOT / FINAL EDITION</div><h1>Your semester, simplified.</h1><p>One workspace to plan your day, learn actively and balance life on campus.</p></div>',unsafe_allow_html=True)
+ st.markdown('<div class="landing"><div><div class="eyebrow">BUILT FOR STUDENT LIFE</div><h1>Make room<br>for your future.</h1><p>One place to organize your semester, build better study habits and find balance beyond the classroom.</p></div><div class="mock"><div class="eyebrow">A DAY WITH CO-PILOT / EXAMPLE</div><b>Good morning, Alex.</b><div class="mockline">9:00 A.M. · Sports Ethics</div><div class="mockline">1:00 P.M. · Focus session</div><div class="mockline">3:00 P.M. · Soccer practice</div><div class="mockline">7:00 P.M. · Review flashcards</div></div></div>',unsafe_allow_html=True)
  a,b=st.columns(2)
  a.button('Open my workspace',type='primary',on_click=enter_workspace,args=(False,))
  b.button('Explore student-athlete demo',on_click=enter_workspace,args=(True,))
@@ -200,18 +217,34 @@ elif page=='Dashboard':
  st.write('Suggested 45-minute focus window: '+clock12(free) if free else 'No 45-minute window in your preferred hours today.')
  for t in sorted(upcoming,key=lambda x:(x['date'],x['time']))[:5]: st.write('Upcoming: '+t['date']+' • '+t['title'])
  st.caption('Connected calendars: '+(', '.join(st.session_state.feeds6) if scope=='personal' and st.session_state.feeds6 else 'None'))
- st.subheader('My courses')
- for name in d['courses']:
-  g=[x for x in d['grades'] if x['course']==name]; st.write(name); st.progress(sum(x['score']*x['weight'] for x in g)/sum(x['weight'] for x in g)/100 if g else 0.,text='Weighted grade' if g else 'No grades entered')
- st.subheader('Today and overdue'); show_tasks(sorted([t for t in pending() if t['date']==str(today) or (t['date']<str(today) and t['category'] in ('Assignment','Exam'))],key=lambda t:(t['date'],t['time'])),'dash')
- st.subheader('Upcoming'); show_tasks(sorted([t for t in pending() if t['date']>str(today)],key=lambda t:(t['date'],t['time']))[:8],'up')
+ left,right=st.columns([1.2,1])
+ with left:
+  with st.container(border=True):
+   st.subheader('Course performance')
+   for name in d['courses']:
+    g=[x for x in d['grades'] if x['course']==name]; weight=sum(x['weight'] for x in g); score=sum(x['score']*x['weight'] for x in g)/weight if weight else 0
+    st.write(name); st.progress(max(0.,min(1.,score/100)),text=f'{score:.1f}%' if weight else 'No grades entered')
+   if not d['courses']: st.caption('Add courses to see your progress.')
+  with st.container(border=True):
+   st.subheader('Study activity · last 7 days')
+   dates=[str(today-dt.timedelta(days=i)) for i in range(6,-1,-1)]
+   st.bar_chart(pd.DataFrame({'Day':dates,'Minutes':[sum(x['minutes'] for x in d['sessions'] if x['date']==day) for day in dates]}).set_index('Day'),color='#43866a')
+ with right:
+  with st.container(border=True):
+   st.subheader('Today and overdue'); show_tasks(sorted([t for t in pending() if t['date']==str(today) or (t['date']<str(today) and t['category'] in ('Assignment','Exam'))],key=lambda t:(t['date'],t['time'])),'dash')
+  with st.container(border=True):
+   st.subheader('Coming up'); show_tasks(sorted([t for t in pending() if t['date']>str(today)],key=lambda t:(t['date'],t['time']))[:8],'up')
 elif page=='Calendar':
  heading('Weekly calendar','Manage commitments and approve suggested study sessions')
- day=st.date_input('Week',today); monday=day-dt.timedelta(days=day.weekday()); cols=st.columns(7)
+ day=st.date_input('Week of',today); monday=day-dt.timedelta(days=day.weekday())
  colors=dict(zip(CATS,['#dbeafe','#ffedd5','#fee2e2','#dcfce7','#ede9fe','#fef3c7','#e5e7eb']))
+ st.markdown('<div class="legend">'+''.join(f'<span style="background:{color}">{cat}</span>' for cat,color in colors.items())+'</div>',unsafe_allow_html=True)
+ cols=st.columns(7)
  for i,col in enumerate(cols):
-  date=monday+dt.timedelta(days=i); col.write(date.strftime('%a %m/%d'))
-  for t in sorted([t for t in d['tasks'] if t['date']==str(date)],key=lambda t:t['time']): col.markdown(f'<div style="background:{colors.get(t["category"],"#eee")};color:#20352c;padding:8px;margin:4px 0;border-radius:8px">{html.escape(clock12(t["time"]))} {html.escape(t["title"])}</div>',unsafe_allow_html=True)
+  date=monday+dt.timedelta(days=i); col.markdown(f'<div class="dayhead {"today" if date==today else ""}">{date.strftime("%a")}<br>{date.strftime("%m/%d")}</div>',unsafe_allow_html=True)
+  for t in sorted([t for t in d['tasks'] if t['date']==str(date)],key=lambda t:t['time']):
+   col.markdown(f'<div class="event" style="background:{colors.get(t["category"],"#eee")};color:#20352c;opacity:{0.65 if t["done"] else 1}"><small>{html.escape(clock12(t["time"]))}</small>{"✓ " if t["done"] else ""}{html.escape(t["title"])}</div>',unsafe_allow_html=True)
+ st.divider()
  with st.form('addtask'):
   title=st.text_input('Title'); course=st.text_input('Course'); date=st.date_input('Date',today); clock=time_picker('Start',dt.time(9)); mins=st.number_input('Minutes',1,1440,45); cat=st.selectbox('Category',CATS)
   if st.form_submit_button('Add commitment') and title.strip(): d['tasks'].append(task(title,course,date,clock.strftime('%H:%M'),mins,cat)); st.rerun()
@@ -376,3 +409,59 @@ elif page=='Student-Athlete':
   if st.form_submit_button('Add athletic commitment') and title.strip():
    d['tasks'].append(task(title,'Athletics',date,clock.strftime('%H:%M'),minutes,'Athletics')); st.rerun()
  upcoming=[t for t in pending() if t['category']=='Athletics' and str(today)<=t['date']<=str(today+dt.timedelta(days=7))]
+ st.metric('Athletics hours next 7 days',round(sum(t['minutes'] for t in upcoming)/60,1))
+ show_tasks(sorted(upcoming,key=lambda t:(t['date'],t['time'])),'ath')
+ st.subheader('Study windows around training')
+ for i in range(7):
+  day=today+dt.timedelta(days=i); free=slot(day,45)
+  st.write(day.strftime('%A %m/%d')+': '+(clock12(free) if free else 'No preferred 45-minute window'))
+ st.info('Use Calendar → Generate plan to approve study blocks. Protect time for meals, travel and recovery by adding commitments.')
+elif page=='Notifications':
+ heading('Notification center','In-app reminders • refreshed when you open the workspace')
+ for t in sorted(pending(),key=lambda x:(x['date'],x['time'])):
+  if t['category'] not in ('Assignment','Exam','Study'): continue
+  days=(dt.date.fromisoformat(t['date'])-today).days
+  if days<0: st.error('Overdue: '+t['title']+' • '+t['date'])
+  elif days<=3: st.warning(t['title']+' • '+t['date']+' '+clock12(t['time']))
+ st.caption('No push notifications or background delivery.')
+else:
+ heading('Connections & data','Read-only calendar subscriptions and privacy controls')
+ if st.session_state.demo6: st.info('Exit demo mode to connect real calendars.')
+ else:
+  st.checkbox('Refresh calendars on app interaction (at most every 15 minutes)',key='auto_sync7')
+  source=st.selectbox('Provider',['Blackboard','Outlook','Google Calendar','Teamworks']); url=st.text_input('Private subscription URL',type='password',key='feed_input_'+source)
+  if st.button('Connect & sync'):
+   try: items=parse_feed(fetch_feed(url),source); merge_feed(items,source); st.session_state.feeds6[source]=url; st.success(f'Synced {len(items)} events.')
+   except Exception: st.error('Unable to sync. Check official provider URL, permissions and feed format. Custom university domains and redirects are blocked; use ICS import instead.')
+  for name in list(st.session_state.feeds6):
+   a,b,c=st.columns([2,1,1]); a.write(name+' • Connected this session')
+   if b.button('Sync',key='sync'+name):
+    try: items=parse_feed(fetch_feed(st.session_state.feeds6[name]),name); merge_feed(items,name); st.success(f'{name}: {len(items)} events synced')
+    except Exception: st.error('Sync failed; existing events preserved.')
+   if c.button('Disconnect',key='disconnect'+name): del st.session_state.feeds6[name]; st.rerun()
+  if st.button('Sync all calendars'):
+   for name,url in st.session_state.feeds6.items():
+    try: items=parse_feed(fetch_feed(url),name); merge_feed(items,name); st.success(f'{name}: {len(items)} events')
+    except Exception: st.error(name+' sync failed; existing events preserved.')
+  file=st.file_uploader('Or import ICS file',type=['ics'])
+  if file and st.button('Import calendar file'):
+   try: items=parse_feed(file.getvalue(),source+' file'); merge_feed(items,source+' file'); st.success(f'Imported {len(items)} events')
+   except Exception: st.error('Invalid calendar file.')
+  st.caption('Sync replaces imported events for that source within a rolling 30-day past / 180-day future window. Recurrences expanded. All-day events block the day. Pacific time. Disconnect retains imported events. No background sync or OAuth sign-in.')
+ st.download_button('Export workspace backup',json.dumps(d,indent=2),'academic_copilot_v91.json'); st.caption('Backup contains private academic data, but no feed URLs or API keys. Store securely.')
+ backup=st.file_uploader('Restore V6–V9 backup',type=['json'])
+ if backup and st.button('Restore backup'):
+  try:
+   data=json.load(backup); template=fresh(); assert set(template)==set(data) and all(type(data[k])==type(v) for k,v in template.items()); assert set(template['profile'])==set(data['profile']); assert data['profile']['focus'] in ('Morning','Afternoon','Evening')
+   for t in data['tasks']: interval(t); assert set(task('','',today))<=set(t)
+   if st.session_state.demo6: st.session_state.example6=data
+   else: st.session_state.personal6=data
+   st.rerun()
+  except Exception: st.error('Invalid workspace backup.')
+ if st.checkbox('Confirm clear current workspace') and st.button('Clear workspace'):
+  if st.session_state.demo6: st.session_state.example6=fresh()
+  else: st.session_state.personal6=fresh(); st.session_state.feeds6={}
+  for k in list(st.session_state):
+   if k.startswith(('feed_input_','personalnotes','demonotes','plan_','timer_','output_','transcript_','audio_')): del st.session_state[k]
+  st.rerun()
+st.divider(); st.caption('Academic Co-Pilot V9.1 • Prototype • Student-controlled learning')
